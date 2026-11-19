@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Http\Resources\OrderResource;
 use App\Models\User;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 /**
  * Read model for the customer "My Account" hub.
@@ -26,5 +27,15 @@ class AccountService
             'orderCount' => $user->orders()->count(),
             'wishlistCount' => $user->wishlistProducts()->count(),
         ];
+    }
+
+    /**
+     * Full, paginated order history for /account/orders.
+     */
+    public function orders(User $user): AnonymousResourceCollection
+    {
+        return OrderResource::collection(
+            $user->orders()->with('items')->latest()->paginate(10)
+        );
     }
 }

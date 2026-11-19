@@ -6,6 +6,7 @@ use App\Http\Controllers\ChatController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\CollectionController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\OrderHistoryController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\StripeWebhookController;
 use App\Http\Controllers\WishlistController;
@@ -43,6 +44,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/account/wishlist', [WishlistController::class, 'index'])->name('account.wishlist');
     Route::post('/wishlist', [WishlistController::class, 'store'])->name('wishlist.store');
     Route::delete('/wishlist/{product:id}', [WishlistController::class, 'destroy'])->name('wishlist.destroy');
+    Route::get('/account/orders', [OrderHistoryController::class, 'index'])->name('account.orders');
+    Route::get('/account/orders/{order:order_number}', [OrderHistoryController::class, 'show'])->name('account.orders.show');
 });
 
 require __DIR__.'/auth.php';
